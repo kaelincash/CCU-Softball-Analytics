@@ -1,0 +1,18 @@
+Package: ccusoftballanalytics
+Title: CCU Softball Analytics Dashboard
+Version: 0.1.0
+Description: Shiny dashboard for softball analytics.
+License: file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    shiny,
+    bslib (>= 0.5.0),
+    dplyr,
+    tidyr,
+    ggplot2,
+    DT,
+    readr,
+    stringr,
+    purrr,
+    plotly

@@ -1,63 +1,27 @@
 # CCU Softball Analytics
 
-An interactive R Shiny dashboard developed to support Coastal Carolina University Softball through TrackMan data analysis, performance evaluation, scouting, and player development.
+Private collaborative R Shiny dashboard for pitching, hitting, player development and scouting. The app and CSS are preserved from the latest supplied app (8).R and styles (1).css files.
 
-## Features
-
-- **Pitching Analytics:** Pitch velocity, spin rate, movement, strike percentage, pitch predictability, and interactive strike-zone visualizations.
-- **Hitting Analytics:** Exit velocity, launch angle, contact quality, performance by count, and interactive spray charts.
-- **Player Development:** Individual and team performance tracking.
-- **Scouting:** Opponent pitching and hitting tendencies.
-- **Interactive Filtering:** Select multiple players, games, and pitch types.
-- **Automatic Data Detection:** Recognizes new TrackMan CSV files.
-
-## Technologies
-
-- R and RStudio
-- R Shiny
-- Plotly
-- ggplot2
-- dplyr
-- HTML and CSS
-- GitHub
-
-## Running the Application
-
-Clone this repository and open the project in RStudio.
-
-Install the required packages:
-
-```r
-source("setup.R")
-```
-
-Launch the application:
-
-```r
-shiny::runApp(".")
-```
-
-## Project Structure
-
-- `app.R` — Main application
-- `www/` — Stylesheets and visual assets
-- `data/` — Local TrackMan data
-- `setup.R` — Package installation
-- `.github/` — Automated code checks
+## Local setup
+1. Clone the repository in RStudio (File > New Project > Version Control > Git).
+2. Open the RStudio project and run `source("setup.R")` in the console.
+3. Place authorized TrackMan CSV exports in `data/`, or set `TRACKMAN_DATA_DIR` in your local `.Renviron` to an approved data directory and restart R.
+4. Run `shiny::runApp(".")`. Optional: place an authorized logo at `www/ccu-logo.png`.
+5. To lock dependencies, the maintainer should run `renv::init(bare = TRUE)` and `renv::snapshot(type = "explicit")` after testing. Commit the generated renv files and lockfile. Other developers then use `renv::restore()`. No lockfile is supplied because package versions have not been verified.
 
 ## Collaboration
+Use a private organization-owned repository where possible. Invite collaborators in Settings. Pull main, create a feature branch, make and test changes, commit and push, then open a pull request. Review before merging. The included GitHub Actions workflow checks R syntax only, not application behavior. Enable branch protection if supported.
 
-Authorized contributors are encouraged to develop new features, improve statistical analyses, and maintain the application through GitHub branches and pull requests.
+## Publishing
+Connect the private repository to Posit Connect Cloud (https://connect.posit.cloud/) using an authorized account. Select the repository, main branch and app.R at the repository root. Configure automatic publishing if available. Verify the hosting plan supports private authenticated apps before deploying any real data. A private repository does not make the hosted app private.
 
-## Data Privacy
+The current app reads CSV files from a local directory. GitHub does not supply the ignored data files to the hosted app. For production, arrange approved persistent storage accessible to the host, or adapt the loader to an approved database/cloud API. Configure credentials through host secrets, never Git. Do not assume a local path on your laptop exists on the host.
 
-TrackMan data and individual player performance information are intended for authorized personnel only. Sensitive data should not be committed to this repository.
+## Before launch
+- Confirm university authorization for data hosting, access and branding.
+- Verify all filters, plots, tables and data refresh using authorized data.
+- Confirm only intended viewers can access the published application.
+- Keep ownership and deployment credentials with the team, not a departing student.
 
-## Project Mission
-
-Provide Coastal Carolina University Softball with accessible, data-driven insights that support coaching decisions, competitive preparation, and athlete development while establishing a sustainable analytics platform for future student managers.
-
-## Authors and Contributors
-
-- Ian Pete — Developer and Data Analyst
-- Additional authorized contributors
+## Source status
+The latest uploaded app (8).R and styles (1).css are included unchanged, renamed to app.R and www/styles.css. No live R runtime test or hosting deployment was performed when assembling this package.
